@@ -32,7 +32,7 @@ TERTIARY_URLS = [u for u in os.environ.get(
     "CR_TERTIARY_URLS",
     "https://agentgid.com/limits/resets/codex/ https://ailimit.date/codex-reset",
 ).split() if u]
-STATE_FILE = os.environ["STATE_FILE"]
+STATE_FILE = os.environ.get("STATE_FILE", "")
 DRY = os.environ.get("HATCH_HOOK_DRY_RUN") == "1"
 TIMESTAMP_TOLERANCE_SECS = 2 * 3600
 FAIL_WAKE_AT = 12  # 主来源连续失败约 24 分钟才报通道失效
@@ -138,7 +138,7 @@ def main():
         if state["fail_count"] == FAIL_WAKE_AT:
             print(json.dumps({"decision": "wake",
                               "reason": "codex-reset.com API 连续 12 次拉取失败（约 24 分钟），重置通知暂时失效",
-                              "payload": {"kind": "fetch_failure", "fail_count": FAIL_WAKE_AT,
+                              "payload": {"kind": "fetch_failure", "service": "codex", "fail_count": FAIL_WAKE_AT,
                                           "error": str(e)[:200]}}, ensure_ascii=False))
         else:
             print(json.dumps({"decision": "silent",
@@ -269,7 +269,7 @@ def main():
                 (c["event"].get("summary") or "")[:80] for c in unconfirmed_due[:2])
         print(json.dumps({"decision": "silent" if DRY else "wake",
                           "reason": ("[dry-run would wake] " if DRY else "") + reason,
-                          "payload": {"kind": "confirmed_reset_event",
+                          "payload": {"kind": "confirmed_reset_event", "service": "codex",
                                       "confirmed": confirmed,
                                       "unconfirmed": unconfirmed_due,
                                       "forecast": forecast_slim, "dry_run": DRY}},
@@ -279,7 +279,7 @@ def main():
             (c["event"].get("summary") or "")[:80] for c in unconfirmed_due[:2])
         print(json.dumps({"decision": "silent" if DRY else "wake",
                           "reason": ("[dry-run would wake] " if DRY else "") + reason,
-                          "payload": {"kind": "unconfirmed_single_source",
+                          "payload": {"kind": "unconfirmed_single_source", "service": "codex",
                                       "unconfirmed": unconfirmed_due,
                                       "second_source_error": second_error,
                                       "forecast": forecast_slim, "dry_run": DRY}},

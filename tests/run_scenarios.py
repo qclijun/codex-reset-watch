@@ -71,7 +71,53 @@ def main():
     assert d["decision"] == "wake" and d["payload"]["kind"] == "confirmed_reset_event", d
     print("5 双源齐直接确认 OK")
 
+    antigravity_scenarios()
     print("全部场景通过")
+
+
+
+def antigravity_scenarios():
+    """Antigravity 侧同五场景（geminireset + venhub fixture）。"""
+    state_path = "/tmp/ag-test-state.json"
+    env0 = dict(os.environ,
+                AG_FEED1_URL="file://" + os.path.join(HERE, "geminireset-feed.xml"),
+                AG_STATE_FILE=state_path)
+    sys.path.insert(0, ROOT)
+    from antigravity import parse_geminireset
+    primary = parse_geminireset(open(os.path.join(HERE, "geminireset-feed.xml")).read())
+    ids = list(primary)
+    latest = ids[0]
+    atom = open(os.path.join(HERE, "venhub.atom")).read()
+    empty = atom.replace(latest, "999")
+    empty_path = "/tmp/ag-venhub-empty.atom"
+    open(empty_path, "w").write(empty)
+
+    def run_ag(state, feed2):
+        with open(state_path, "w") as f:
+            json.dump(state, f)
+        env = dict(env0, AG_FEED2_URL=feed2)
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "antigravity.py")],
+                           env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        return json.loads(r.stdout), json.load(open(state_path))
+
+    fresh = {"seen_ids": ids[1:], "pending": {}, "fail_count": 0, "baseline_done": True}
+    full = "file://" + os.path.join(HERE, "venhub.atom")
+    d, s = run_ag(dict(fresh), "file://" + empty_path)
+    assert d["decision"] == "wake" and d["payload"]["kind"] == "unconfirmed_single_source", d
+    print("AG1 单源新信号立即通知并标注 OK")
+    d, s = run_ag(s, "file://" + empty_path)
+    assert d["decision"] == "silent", d
+    print("AG2 单源不重复通知 OK")
+    d, s = run_ag(s, full)
+    assert d["decision"] == "wake" and d["payload"]["kind"] == "confirmed_reset_event", d
+    print("AG3 第二来源跟上发双源确认 OK")
+    d, s = run_ag(s, full)
+    assert d["decision"] == "silent", d
+    print("AG4 已确认后静默 OK")
+    d, s = run_ag(dict(fresh), full)
+    assert d["decision"] == "wake" and d["payload"]["kind"] == "confirmed_reset_event", d
+    print("AG5 双源齐直接确认 OK")
 
 
 if __name__ == "__main__":

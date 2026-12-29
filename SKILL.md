@@ -84,3 +84,27 @@ worker 收到 wake 后仍须亲自直读两来源复核（指令已写入 hook p
 中文、结论先行：验证状态（双源确认/单源未交叉确认）→ 重置类型 → 发帖时刻（东八区）→
 预计落地窗口（东八区）与剩余时长 → summary 原文 → X 原帖链接 →
 两个来源链接 → 数据署名 codex-reset.com。
+
+## Antigravity（Gemini）重置（2026-12-29 Jerel 要求加入）
+
+同一套双源规则，宣布者为 Antigravity 负责人 Varun Mohan (@_mohansolo)
+等官方账号。实现 `antigravity.py`，与 Codex 共用 hook `codex-reset-watch`
+（每 2 分钟双跑，payload 带 service 字段区分），状态
+`~/hooks/state/antigravity-state.json`。
+
+来源：
+1. **geminireset.com/feed.xml**（RSS）：只收 category=Confirmed reset 与
+   Reset promised，guid 含帖子 ID，description 含原帖逐字引用。
+2. **venhub.dev/feeds/all.atom**（Atom）：只收 category reset+Gemini，
+   内容含原帖链接；公开使用署名 Data from [VenHub](https://venhub.dev)。
+   该 feed 只保留近期条目，第二来源确认窗口有限，单源标注更重要。
+
+口径差异：
+- Antigravity 重置宣布即已执行/传播中（kind=reset）；kind=promised 是
+  承诺稍后重置、落地时刻未定，报告明说未定，不要编造时刻。
+- 只重置 Gemini 模型额度，Claude 等其他模型池不在范围内；
+  每档补多少官方通常不公布。
+- 周刷新时间不变（2026-12-24 起新系统），不用领取，
+  Settings → Usage 或 CLI `/usage` 核对到账。
+- 先例：2026-12-24 22:51 UTC 圣诞重置、12-28 21:11 UTC 年末再重置，
+  均双源可查。

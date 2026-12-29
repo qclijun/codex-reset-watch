@@ -1,0 +1,29 @@
+<?xml version="1.0"?><feed>
+<entry>
+    <id>urn:headroom:event:4585</id>
+    <title type="text">Gemini limits reset — Regular</title>
+    <link rel="alternate" href="https://venhub.dev/gemini/resets#reset-2026-12-28"/>
+    <updated>2026-12-28T21:11:06.000Z</updated>
+    <category term="reset"/>
+    <category term="Gemini"/>
+    <content type="html">&lt;p&gt;Resetting Gemini quota again for all Antigravity users without changing weekly refresh time! Want to give you all one final push with Neon and Helium for the end of the year! Once again, very thankful to all our users for building with us and trusting us 🙂&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://x.com/_mohansolo/status/2137657618319728735&quot;&gt;Announcement by @_mohansolo&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+<entry>
+    <id>urn:headroom:event:4572</id>
+    <title type="text">Gemini limits reset — Regular</title>
+    <link rel="alternate" href="https://venhub.dev/gemini/resets#reset-2026-12-24"/>
+    <updated>2026-12-24T22:51:24.000Z</updated>
+    <category term="reset"/>
+    <category term="Gemini"/>
+    <content type="html">&lt;p&gt;Santa is in town with gifts, resetting Gemini quota on Antigravity🎅 We’ve changed the reset system so your weekly refresh time is unchanged. So if your quota was supposed to reset in a couple days, it still will. Resets should only be positive 🙂 Happy holidays everyone ❤️&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://x.com/_mohansolo/status/2136233307503525904&quot;&gt;Announcement by @_mohansolo&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+<entry>
+    <id>urn:headroom:event:4551</id>
+    <title type="text">Antigravity: Introducing Google Antigravity on Android and iOS</title>
+    <link rel="alternate" href="https://venhub.dev/gemini#news-2026-12-21"/>
+    <updated>2026-12-21T18:00:00.000Z</updated>
+    <category term="news"/>
+    <category term="Gemini"/>
+    <content type="html">&lt;p&gt;Google Antigravity is now available as a native mobile app on Android and iOS.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://antigravity.google/blog/antigravity-mobile&quot;&gt;Source&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>
