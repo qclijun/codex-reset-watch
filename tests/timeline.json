@@ -1,0 +1,75 @@
+{
+ "updated_at": "2026-12-29T01:14:48.794Z",
+ "events": [
+  {
+   "id": "2137714741552595054",
+   "type": "reset",
+   "group": "reset",
+   "summary": "We will reset again tomorrow",
+   "url": "https://x.com/thsottiaux/status/2137714741552595054",
+   "announced_at": "2026-12-29T00:58:05.000Z",
+   "effective_at": null,
+   "official_window": {
+    "label": "end of Tuesday",
+    "start_at": "2026-12-29T08:00:00.000Z",
+    "end_at": "2026-12-30T07:59:59.999Z",
+    "time_zone": "America/Los_Angeles"
+   },
+   "announcement_state": "hinted",
+   "observation_result": "unknown",
+   "scope": "global"
+  },
+  {
+   "id": "2137685978311720999",
+   "type": "reset",
+   "group": "reset",
+   "summary": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
+   "url": "https://x.com/thsottiaux/status/2137685978311720999",
+   "announced_at": "2026-12-28T23:32:02.000Z",
+   "effective_at": null,
+   "official_window": null,
+   "announcement_state": "announced",
+   "observation_result": "reset_observed",
+   "scope": "global"
+  },
+  {
+   "id": "2136995950824673692",
+   "type": "reset",
+   "group": "reset",
+   "summary": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST. https://t.co/kNRVie2zPr",
+   "url": "https://x.com/thsottiaux/status/2136995950824673692",
+   "announced_at": "2026-12-28T00:02:32.000Z",
+   "effective_at": null,
+   "official_window": null,
+   "announcement_state": "announced",
+   "observation_result": "reset_observed",
+   "scope": "global"
+  },
+  {
+   "id": "2136595292728484104",
+   "type": "reset",
+   "group": "reset",
+   "summary": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays. https://t.co/eERjrvivMD",
+   "url": "https://x.com/thsottiaux/status/2136595292728484104",
+   "announced_at": "2026-12-26T22:33:59.000Z",
+   "effective_at": null,
+   "official_window": null,
+   "announcement_state": "announced",
+   "observation_result": "reset_observed",
+   "scope": "global"
+  },
+  {
+   "id": "2136713824992731588",
+   "type": "reset",
+   "group": "reset",
+   "summary": "How about I reset every single day for a few days. Also, merry Christmas Chubby.",
+   "url": "https://x.com/thsottiaux/status/2136713824992731588",
+   "announced_at": "2026-12-26T06:40:48.000Z",
+   "effective_at": null,
+   "official_window": null,
+   "announcement_state": "none",
+   "observation_result": "unknown",
+   "scope": "global"
+  }
+ ]
+}
